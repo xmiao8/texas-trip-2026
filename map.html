@@ -17,6 +17,7 @@
 .mapnote { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .maperr { padding: 24px; color: var(--muted); }
 .leaflet-container { font-family: var(--body); }
+#map.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
 .leaflet-popup-content { margin: 10px 12px; font-size: 13px; line-height: 1.45; }
 .leaflet-popup-content b { font-family: var(--display); font-size: 15px; }
 .pop-day { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #777; display: block; margin-bottom: 2px; }
@@ -124,7 +125,7 @@ const UI = {
     dayLabel: (d, w) => `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][w]} Dec ${d}`,
     legInfo: (mi, h, m) => mi ? `about ${mi} mi · ${h ? h + " hr " : ""}${m} min driving` : "no driving",
     noMap: "The map couldn’t load (it needs an internet connection). The day-by-day list below still works.",
-    footer: "Map © OpenStreetMap contributors, tiles © CARTO. Route by OSRM, retrieved Dec 3, 2026. Pin locations are approximate.",
+    footer: "Map © OpenStreetMap contributors. Route by OSRM, retrieved Dec 3, 2026. Pin locations are approximate.",
   },
   zh: {
     docTitle: "德州旅行地图",
@@ -139,7 +140,7 @@ const UI = {
     dayLabel: (d, w) => `12月${d}日 ${["周日","周一","周二","周三","周四","周五","周六"][w]}`,
     legInfo: (mi, h, m) => mi ? `约${mi}英里 · 开车${h ? h + "小时" : ""}${m}分钟` : "不开车",
     noMap: "地图无法加载（需要联网）。下面的每日路线照常可用。",
-    footer: "地图 © OpenStreetMap贡献者，底图 © CARTO。路线来自OSRM，2026年12月3日获取。标记位置为大致位置。",
+    footer: "地图 © OpenStreetMap贡献者。路线来自OSRM，2026年12月3日获取。标记位置为大致位置。",
   },
 };
 
@@ -159,11 +160,11 @@ function initMap(t) {
 }
 function setTiles() {
   if (!map) return;
-  if (tiles) map.removeLayer(tiles);
-  tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${isDark() ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-    subdomains: "abcd", maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  if (!tiles) tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
+  document.getElementById("map").classList.toggle("dark", isDark());
 }
 
 function drawLayers(t, lang) {
