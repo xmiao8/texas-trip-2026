@@ -133,7 +133,7 @@ table.b tfoot td.r { font-family: var(--display); font-size: 20px; }
 <script>
 const PEOPLE = 2, DAYS = 8;
 // Hotel totals for 1 room, 2 adults: Priceline prices (rechecked Dec 3, 2026) plus ~16% Texas / ~13% Louisiana hotel tax.
-const DEFAULTS = { fMsn: 882, fNyc: 582, hD: 148, hA: 242, hS: 176, hH: 148, hB: 92, park: 180, car: 629, food: 60 };
+const DEFAULTS = { fMsn: 469, fNyc: 582, hD: 148, hA: 242, hS: 176, hH: 148, hB: 92, park: 180, car: 629, food: 60 };
 const CATS = ["travel","stay","food"];
 const UI = {
   en: {
@@ -147,9 +147,9 @@ const UI = {
     barAria: "Share of the average per-person cost by category",
     ctlTitle: "Your choices",
     flightLabel: "Flights, per person (two one-ways)",
-    fMsnL: "Madison: nonstop to Dallas 7:00 a.m. Dec 21 ($543) + New Orleans home 5:45 p.m. Dec 28 ($339)",
+    fMsnL: "Madison traveler via Chicago Midway: nonstop to Dallas 6:01 a.m. Dec 21 ($118) + New Orleans–Midway nonstop 6:05 p.m. Dec 28 ($191) + Midway economy parking (~$120 for 8 days) + gas to Chicago and back (~$40)",
     fNycL: "New York: Newark–Dallas nonstop 6:15 a.m. Dec 21 ($358) + New Orleans–JFK nonstop 6:20 p.m. Dec 28 ($224)",
-    flightHint: "Google Flights, Dec 3. Earlier flights home are a bit cheaper (Madison 2:20 p.m., $309) but cut the New Orleans afternoon. Cheapest fares are usually basic economy.",
+    flightHint: "Google Flights, Dec 3. Flying from Madison instead would be $882 in fares. Add ~$100 if the Madison traveler stays near Midway the night before. Cheapest fares are usually basic economy.",
     hotelLabel: "Hotels, 1 room, total per stay (with tax)",
     hD: "Dec 21 · Dallas, Hyatt Regency (1 night)", hA: "Dec 22–23 · Austin, Hyatt Centric Congress Ave (2 nights)", hS: "Dec 24–25 · San Antonio, Sonesta ES Suites Alamo Plaza (2 nights)", hH: "Dec 26 · Houston, Hilton Americas (1 night)", hB: "Dec 27 · Baton Rouge, Hotel Indigo (1 night)",
     hotelHint: "Priceline before tax: $128, $209, $152, $128 and $81. Totals here add about 16% hotel tax in Texas and 13% in Louisiana (estimates).",
@@ -162,7 +162,7 @@ const UI = {
     itemsTitle: "Line by line", thItem: "Item", thPer: "Per person", footTotal: "Total per person",
     groups: { travel:"Getting there & around", stay:"Staying", daily:"Day to day" },
     rows: {
-      flight: ["Flights", (a, b) => `Madison ${a} · New York ${b}`],
+      flight: ["Flights", (a, b) => `Madison traveler ${a} (via Chicago, incl. parking and gas) · New York ${b}`],
       car: ["Rental car + gas", v => `${v} for the car and gas, split 2 ways`],
       d: ["Dallas hotel", v => `Dec 21, ${v}, split 2 ways`],
       a: ["Austin hotel", v => `Dec 22–23, ${v}, split 2 ways`],
@@ -186,9 +186,9 @@ const UI = {
     barAria: "人均花费按类别的占比",
     ctlTitle: "你的选择",
     flightLabel: "机票，每人（两段单程）",
-    fMsnL: "麦迪逊：12月21日早上7:00直飞达拉斯（$543）+ 28日下午5:45从新奥尔良回（$339）",
+    fMsnL: "麦迪逊同行人经芝加哥中途机场：12月21日早上6:01直飞达拉斯（$118）+ 28日晚上6:05新奥尔良直飞中途机场（$191）+ 中途机场经济停车（8天约$120）+ 往返芝加哥油费（约$40）",
     fNycL: "纽约：12月21日早上6:15纽瓦克直飞达拉斯（$358）+ 28日晚上6:20新奥尔良直飞肯尼迪机场（$224）",
-    flightHint: "Google Flights，12月3日查询。早一点的回程稍便宜（麦迪逊下午2:20，$309），但会少掉在新奥尔良的下午。最便宜的通常是基础经济舱。",
+    flightHint: "Google Flights，12月3日查询。如果从麦迪逊直接飞，机票要$882。如果麦迪逊同行人前一晚住中途机场附近，再加约$100。最便宜的通常是基础经济舱。",
     hotelLabel: "酒店，一间房，每段合计（含税）",
     hD: "12月21日 · 达拉斯，Hyatt Regency（1晚）", hA: "12月22–23日 · 奥斯汀，Hyatt Centric国会大道（2晚）", hS: "12月24–25日 · 圣安东尼奥，Sonesta ES Suites阿拉莫广场（2晚）", hH: "12月26日 · 休斯顿，Hilton Americas（1晚）", hB: "12月27日 · 巴吞鲁日，Hotel Indigo（1晚）",
     hotelHint: "Priceline税前价：$128、$209、$152、$128和$81。这里的合计加上了德州约16%、路易斯安那约13%的酒店税（估算）。",
@@ -201,7 +201,7 @@ const UI = {
     itemsTitle: "明细", thItem: "项目", thPer: "每人", footTotal: "每人合计",
     groups: { travel:"交通", stay:"住宿", daily:"日常" },
     rows: {
-      flight: ["机票", (a, b) => `麦迪逊 ${a} · 纽约 ${b}`],
+      flight: ["机票", (a, b) => `麦迪逊同行人 ${a}（经芝加哥，含停车和油费）· 纽约 ${b}`],
       car: ["租车 + 油费", v => `租车和油费共 ${v}，两人平摊`],
       d: ["达拉斯酒店", v => `12月21日，${v}，两人平摊`],
       a: ["奥斯汀酒店", v => `12月22–23日，${v}，两人平摊`],
@@ -216,7 +216,7 @@ const UI = {
   },
 };
 
-const KEY = "texas-trip-budget-v1";
+const KEY = "texas-trip-budget-v2"; // v2: Madison traveler flies from Chicago Midway
 let state = { ...DEFAULTS };
 try { const s = JSON.parse(Site.store.get(KEY) || "null"); if (s) state = { ...DEFAULTS, ...s }; } catch (e) {}
 const $ = id => document.getElementById(id);
