@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Texas &amp; Louisiana Winter Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pnav" data-i18n-aria="navAria">
+    <a data-nav="index.html" href="index.html" aria-current="page" data-i18n="navItin"></a>
+    <a data-nav="budget.html" href="budget.html" data-i18n="navBudget"></a>
+  </nav>
+
+  <header class="top">
+    <div class="toprow">
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <button class="lang" id="lang-toggle" type="button"></button>
+    </div>
+    <h1 data-i18n-html="h1"></h1>
+    <p class="lede" data-i18n="lede"></p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section aria-labelledby="glance-title">
+    <h2 id="glance-title" class="eyebrow" style="font-family:var(--mono);font-weight:500;font-size:12px;margin-bottom:10px" data-i18n="glance"></h2>
+    <div class="strip" id="strip" style="grid-template-columns:repeat(8,minmax(0,1fr))"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section aria-labelledby="days-title">
+    <div class="sechead">
+      <h2 id="days-title" data-i18n="daysTitle"></h2>
+      <div class="chips" role="group" id="chips"></div>
+    </div>
+    <ol class="days" id="days"></ol>
+  </section>
+
+  <div class="panels">
+    <section class="panel" aria-labelledby="dates-title">
+      <h2 id="dates-title" data-i18n="datesTitle"></h2>
+      <dl class="kd" id="dates"></dl>
+    </section>
+    <section class="panel" aria-labelledby="todo-title">
+      <div class="sechead">
+        <h2 id="todo-title" data-i18n="todoTitle"></h2>
+        <span class="progress" id="progress"></span>
+      </div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </div>
+
+  <footer class="foot" data-i18n="footer"></footer>
+</div>
+
+<script>
+const CATS = ["mead","zion","dv","sky","flex"];
+const DAYS = [
+  { id:"dec21", m:12, d:21, w:1, cat:"mead", drive:1.5,
+    en:{ tag:"Arrive", park:"Dallas · Fort Worth", iconic:"Cattle drive", title:"Land in Dallas, longhorns in Fort Worth",
+      items:["Madison: 7:00 a.m. nonstop, lands DFW 9:50 a.m. New York: nonstop from Newark 6:15 a.m., lands 9:37 a.m. The Madison traveler picks up the car","The Sixth Floor Museum at Dealey Plaza: the JFK assassination, told from the old book depository (allow about 2 hours; timed tickets)","Fort Worth Stockyards (~45 min west): the 4 p.m. longhorn cattle drive down Exchange Avenue, then a steak or Tex-Mex dinner nearby","Back to Dallas: Reunion Tower’s observation deck for the skyline at night, or Deep Ellum for live music"],
+      note:"Night at the Hyatt Regency Dallas, right next to Reunion Tower and a short walk from Dealey Plaza. Check the cattle drive times the week you go (usually 11:30 a.m. and 4 p.m.)." },
+    zh:{ tag:"抵达", park:"达拉斯 · 沃斯堡", iconic:"赶牛表演", title:"飞抵达拉斯，去沃斯堡看长角牛",
+      items:["麦迪逊：早上7:00直飞，9:50到达拉斯沃斯堡机场。纽约：早上6:15从纽瓦克直飞，9:37到。麦迪逊同行人取车","迪利广场的第六层博物馆：在当年的教科书仓库里讲述肯尼迪遇刺（约2小时；按时段购票）","沃斯堡牲畜交易区（往西约45分钟）：下午4点长角牛沿Exchange大道走过，然后在附近吃牛排或德州墨西哥菜","回达拉斯：上重逢塔观景台看夜景，或去Deep Ellum听现场音乐"],
+      note:"住达拉斯凯悦酒店，紧挨重逢塔，走几步到迪利广场。出发前一周确认赶牛时间（通常是上午11:30和下午4点）。" } },
+  { id:"dec22", m:12, d:22, w:2, cat:"zion", drive:3.5, oneWay:true,
+    en:{ tag:"→ Austin", park:"Dallas → Waco → Austin · ~3 hr", iconic:"Waco Mammoth", title:"Mammoths in Waco on the way to Austin",
+      items:["Leave Dallas around 9 a.m. on I-35","Waco (~1.5 hr): Waco Mammoth National Monument, where Columbian mammoths lie where they died in a covered dig site (guided tour, about an hour; NPS passport stamp)","Lunch in Waco, and Magnolia Market at the Silos if you like Fixer Upper","On to Austin (~1.5 hr). Evening on South Congress, then live music on Red River or Rainey Street"],
+      note:"Two nights at the Hyatt Centric on Congress Avenue, a few blocks from the Capitol." },
+    zh:{ tag:"→ 奥斯汀", park:"达拉斯 → 韦科 → 奥斯汀 · 约3小时", iconic:"韦科猛犸象", title:"去奥斯汀的路上看韦科的猛犸象",
+      items:["早上9点左右从达拉斯出发，走I-35","韦科（约1.5小时）：韦科猛犸象国家纪念地，哥伦比亚猛犸象化石就在原地的发掘棚里（导览约1小时；可盖国家公园护照章）","在韦科吃午饭；喜欢《Fixer Upper》的话去Silos的Magnolia市集","继续开到奥斯汀（约1.5小时）。晚上逛South Congress，再去Red River或Rainey街听现场音乐"],
+      note:"在国会大道的Hyatt Centric住两晚，离州议会大厦几个街区。" } },
+  { id:"dec23", m:12, d:23, w:3, cat:"zion", drive:0,
+    en:{ tag:"Austin", park:"Austin", iconic:"Supermoon", title:"The Texas Capitol, BBQ and the supermoon",
+      items:["Morning: the Texas State Capitol. Free guided tours leave every 15–30 minutes from 9:30 a.m. (last at 3:30 p.m.), about 40 minutes. Today is the last day it’s open before Christmas","The Bullock Texas State History Museum, two blocks north","BBQ lunch: Franklin Barbecue if you’ll wait in line, or Terry Black’s or la Barbecue","Afternoon: Barton Springs Pool, spring-fed at about 68 °F all year, for a brave December swim or a walk in Zilker Park","Supermoon: the full moon rises at 5:15 p.m. over the city, just before sunset (5:36). Watch from Mount Bonnell"],
+      note:"The Capitol is closed Dec 24 and 25, so don’t push it to tomorrow." },
+    zh:{ tag:"奥斯汀", park:"奥斯汀", iconic:"超级月亮", title:"德州议会大厦、烧烤和超级月亮",
+      items:["上午：德克萨斯州议会大厦。免费导览上午9:30起每15–30分钟一场（最后一场下午3:30），约40分钟。今天是圣诞前最后一个开放日","往北两个街区的布洛克德州历史博物馆","午饭吃烧烤：愿意排队就去Franklin Barbecue，或者Terry Black’s、la Barbecue","下午：巴顿泉泳池，泉水常年约20°C，勇敢的话12月下水，或者在Zilker公园散步","超级月亮：满月下午5:15在城市上空升起，就在日落（5:36）前。去Mount Bonnell看"],
+      note:"议会大厦12月24、25日关门，别推到明天。" } },
+  { id:"dec24", m:12, d:24, w:4, cat:"dv", drive:1.5, oneWay:true,
+    en:{ tag:"→ San Antonio", park:"Austin → New Braunfels → San Antonio · ~1.5 hr", iconic:"Christmas Eve", title:"Christmas Eve on the River Walk",
+      items:["On the way: Gruene, a historic district with Texas’s oldest dance hall, and the giant Buc-ee’s in New Braunfels","The Alamo (check Christmas Eve hours)","Check in by Alamo Plaza, a block from the river","Evening: the River Walk under the Christmas lights, on foot or by river barge. The moon (98% full) rises around 6:30 p.m.","Book Christmas Eve and Christmas dinners ahead; River Walk restaurants fill up"],
+      note:"Two nights at the Sonesta ES Suites Alamo Plaza." },
+    zh:{ tag:"→ 圣安东尼奥", park:"奥斯汀 → 新布朗费尔斯 → 圣安东尼奥 · 约1.5小时", iconic:"平安夜", title:"在河滨步道过平安夜",
+      items:["路上：Gruene历史街区，有德州最老的舞厅；还有新布朗费尔斯的超大Buc-ee’s","阿拉莫（确认平安夜开放时间）","在阿拉莫广场入住，离河一个街区","晚上：圣诞灯光下的河滨步道，步行或坐游船。月亮（98%满）约下午6:30升起","提前订平安夜和圣诞节的晚饭；河滨步道的餐厅会订满"],
+      note:"在Sonesta ES Suites Alamo Plaza住两晚。" } },
+  { id:"dec25", m:12, d:25, w:5, cat:"dv", drive:0,
+    en:{ tag:"San Antonio", park:"San Antonio", iconic:"Christmas Day", title:"Christmas in San Antonio",
+      items:["Slow morning, then the mission churches south of downtown along the river (the churches and grounds; the park visitor center is likely closed today)","San Fernando Cathedral, the oldest cathedral in Texas","The River Walk again: most restaurants and the barges keep going on Christmas","Optional: Tower of the Americas for the view at sunset"],
+      note:"Most museums and many restaurants close on Christmas Day. The River Walk is the best place on this route to be today." },
+    zh:{ tag:"圣安东尼奥", park:"圣安东尼奥", iconic:"圣诞节", title:"在圣安东尼奥过圣诞",
+      items:["上午慢慢来，然后去城南沿河的传教站教堂（教堂和园区；国家公园游客中心今天可能关门）","圣费尔南多大教堂，德州最老的天主教堂","再去河滨步道：圣诞节大多数餐厅和游船照常","可选：日落时上美洲塔看风景"],
+      note:"圣诞节当天大多数博物馆和很多餐厅关门。河滨步道是这条路线上今天最好的去处。" } },
+  { id:"dec26", m:12, d:26, w:6, cat:"sky", drive:3.5, oneWay:true,
+    en:{ tag:"→ Houston", park:"San Antonio → Space Center Houston · ~3.5 hr", iconic:"Mission Control", title:"The missions, then Space Center Houston",
+      items:["9 a.m.: Mission San José visitor center, the “Queen of the Missions,” for the NPS passport stamp (San Antonio Missions, a UNESCO World Heritage Site)","Drive to Space Center Houston (~3.5 hr) on I-10; the Painted Churches near Schulenburg are a short detour if you leave early","Afternoon at Space Center Houston: the tram tour to historic Mission Control and Rocket Park’s Saturn V, plus the space shuttle on its 747","Dinner in Houston’s Chinatown on Bellaire Boulevard, or Viet-Cajun crawfish"],
+      note:"Buy Space Center tickets ahead and check holiday hours. Night at the Hilton Houston-Americas downtown." },
+    zh:{ tag:"→ 休斯顿", park:"圣安东尼奥 → 休斯顿太空中心 · 约3.5小时", iconic:"任务控制中心", title:"传教站，然后去休斯顿太空中心",
+      items:["上午9点：圣何塞传教站游客中心，“传教站女王”，盖国家公园护照章（圣安东尼奥传教站，世界遗产）","走I-10开到休斯顿太空中心（约3.5小时）；早出发的话可以绕一小段去Schulenburg附近的彩绘教堂","下午在休斯顿太空中心：坐游览车去历史上的任务控制中心和火箭公园看土星五号，还有背在747上的航天飞机","晚饭去百利大道的休斯顿唐人街，或者吃越南卡津小龙虾"],
+      note:"提前买太空中心的票，确认节日开放时间。住市中心的Hilton Houston-Americas。" } },
+  { id:"dec27", m:12, d:27, w:0, cat:"flex", drive:4.5, oneWay:true,
+    en:{ tag:"→ Louisiana", park:"Houston → Lafayette → Baton Rouge · ~4.5 hr", iconic:"Cajun country", title:"Cajun lunch in Lafayette, on to Baton Rouge",
+      items:["Leave Houston by about 9 a.m. on I-10 east","Lafayette (~3 hr), the heart of Cajun country: boudin and cracklins for lunch, and the Acadian Cultural Center (Jean Lafitte National Historical Park; check Sunday hours)","Cross the 18-mile Atchafalaya Basin Bridge over the largest swamp in the US","Baton Rouge (~1 hr): Mike the Tiger, LSU’s live tiger, in his campus habitat; the USS Kidd destroyer and the Mississippi riverfront"],
+      note:"Night at the Hotel Indigo downtown, walking distance from the Capitol." },
+    zh:{ tag:"→ 路易斯安那", park:"休斯顿 → 拉斐特 → 巴吞鲁日 · 约4.5小时", iconic:"卡津文化", title:"在拉斐特吃卡津午饭，继续去巴吞鲁日",
+      items:["早上9点左右离开休斯顿，走I-10往东","拉斐特（约3小时），卡津文化的中心：午饭吃boudin血肠和炸猪皮；阿卡迪亚文化中心（让·拉菲特国家历史公园；确认周日开放时间）","开过18英里长的阿查法拉亚盆地大桥，下面是全美最大的沼泽","巴吞鲁日（约1小时）：路易斯安那州立大学校园里的活老虎Mike；美舰基德号驱逐舰和密西西比河滨"],
+      note:"住市中心的Hotel Indigo，走路到议会大厦。" } },
+  { id:"dec28", m:12, d:28, w:1, cat:"flex", drive:1.5, oneWay:true,
+    en:{ tag:"Last day", park:"Baton Rouge → New Orleans · ~1.5 hr", iconic:"Louisiana Capitol", title:"The Louisiana Capitol, then New Orleans and home",
+      items:["8 a.m.: the Louisiana State Capitol, the tallest state capitol in the US, with Huey Long’s grave on the grounds (free; the 27th-floor observation deck may be closed for renovation)","Drive to New Orleans (~1.25 hr): an afternoon in the French Quarter, beignets at Café du Monde and Jackson Square","Return the car at the New Orleans airport by about 3:30 p.m.","New York: 5:25 p.m. with one stop, lands LaGuardia 10:56 p.m. Madison: 6:54 p.m. with one stop, lands 11:52 p.m."],
+      note:"The Old State Capitol museum is closed on Mondays, so see it from outside." },
+    zh:{ tag:"最后一天", park:"巴吞鲁日 → 新奥尔良 · 约1.5小时", iconic:"路易斯安那议会大厦", title:"路易斯安那议会大厦，然后新奥尔良，回家",
+      items:["上午8点：路易斯安那州议会大厦，全美最高的州议会大厦，园区里有休伊·朗的墓（免费；27层观景台可能在装修关闭）","开车去新奥尔良（约1.25小时）：下午逛法国区，在Café du Monde吃贝奈特饼，看杰克逊广场","下午3:30左右在新奥尔良机场还车","纽约：下午5:25起飞，经停一次，晚上10:56到拉瓜迪亚。麦迪逊：晚上6:54起飞，经停一次，11:52到"],
+      note:"老州议会大厦博物馆周一关门，只能从外面看。" } },
+];
+
+const CHECKS = [
+  { id:"flights", en:["Flights: into Dallas Dec 21, home from New Orleans Dec 28","Book as one-ways. Madison: $543 nonstop to DFW + $360 home (6:54 p.m.). New York: $303 Newark–DFW nonstop + $231 home to LaGuardia (5:25 p.m.)"], zh:["机票：12月21日飞达拉斯，28日从新奥尔良回","分开订单程。麦迪逊：直飞达拉斯$543 + 回程$360（晚上6:54）。纽约：纽瓦克直飞达拉斯$303 + 回拉瓜迪亚$231（下午5:25）"] },
+  { id:"car", en:["One-way rental car, Dallas → New Orleans (Madison traveler’s name)","Costco Travel: Alamo compact SUV, DFW Dec 21 10:30 a.m. → New Orleans airport Dec 28, ~$463 with taxes, extra driver included. Re-check the price with a ~3:30 p.m. return"], zh:["单程租车，达拉斯 → 新奥尔良（用麦迪逊同行人的名字）","Costco Travel：Alamo紧凑型SUV，12月21日上午10:30达拉斯机场取 → 28日新奥尔良机场还，含税约$463，含第二司机。按下午3:30左右还车再查一次价格"] },
+  { id:"dallas", en:["Dallas hotel, Dec 21 (1 night)","Hyatt Regency Dallas at Reunion, $128 before tax (8.8). Cheaper: Fairmont Dallas, $97"], zh:["达拉斯酒店，12月21日（1晚）","Hyatt Regency Dallas at Reunion，税前$128（评分8.8）。更便宜：Fairmont Dallas，$97"] },
+  { id:"austin", en:["Austin hotel, Dec 22–23 (2 nights)","Hyatt Centric Congress Avenue, $209 before tax (8.5). Cheaper: Holiday Inn Town Lake, $145"], zh:["奥斯汀酒店，12月22–23日（2晚）","Hyatt Centric Congress Avenue，税前$209（评分8.5）。更便宜：Holiday Inn Town Lake，$145"] },
+  { id:"sa", en:["San Antonio hotel, Dec 24–25 (2 nights)","Sonesta ES Suites Alamo Plaza, $152 before tax (8.1). Nicer: Hotel Indigo Riverwalk, $220, or Hotel Valencia, $273"], zh:["圣安东尼奥酒店，12月24–25日（2晚）","Sonesta ES Suites Alamo Plaza，税前$152（评分8.1）。更好一点：Hotel Indigo Riverwalk $220，或Hotel Valencia $273"] },
+  { id:"houston", en:["Houston hotel, Dec 26 (1 night)","Hilton Houston-Americas downtown, $128 before tax (9.2). Cheaper: Club Quarters, $79"], zh:["休斯顿酒店，12月26日（1晚）","市中心Hilton Houston-Americas，税前$128（评分9.2）。更便宜：Club Quarters，$79"] },
+  { id:"br", en:["Baton Rouge hotel, Dec 27 (1 night)","Hotel Indigo Baton Rouge Downtown, $81 before tax (8.5), near the Capitol"], zh:["巴吞鲁日酒店，12月27日（1晚）","Hotel Indigo Baton Rouge Downtown，税前$81（评分8.5），靠近议会大厦"] },
+  { id:"tickets", en:["Timed tickets: Sixth Floor Museum (Dec 21) and Space Center Houston (Dec 26)","Both sell timed entry online; holiday week fills up"], zh:["分时段门票：第六层博物馆（12月21日）和休斯顿太空中心（12月26日）","都在网上按时段卖票；节日这周会售罄"] },
+  { id:"dinners", en:["Christmas Eve and Christmas dinner reservations in San Antonio","River Walk restaurants book up for both nights"], zh:["在圣安东尼奥订平安夜和圣诞节晚饭","河滨步道的餐厅这两晚都会订满"] },
+  { id:"stamps", en:["NPS passport book for the stamps","Waco Mammoth, San Antonio Missions and the Acadian Cultural Center in Lafayette"], zh:["带上国家公园护照本盖章","韦科猛犸象、圣安东尼奥传教站，和拉斐特的阿卡迪亚文化中心"] },
+];
+
+const UI = {
+  en: {
+    docTitle: "Texas & Louisiana Winter Trip",
+    eyebrow: "Dec 21 – 28, 2026 · 7 nights · 2 travelers from Madison and New York",
+    h1: "Texas Road Trip <span>’26</span>",
+    lede: "Seven nights on the road from Dallas to New Orleans: longhorns in Fort Worth, mammoths in Waco, the Texas Capitol and the Christmas supermoon in Austin, Christmas on San Antonio’s River Walk, Mission Control in Houston, a Cajun lunch in Lafayette and the Louisiana Capitol in Baton Rouge.",
+    facts: [["5","cities"],["2","state capitols"],["3","park stamps"],["1","supermoon"]],
+    glance: "Trip at a glance",
+    cat: { mead:"Dallas–Fort Worth", zion:"Austin", dv:"San Antonio", sky:"Houston", flex:"Louisiana" },
+    daysTitle: "Day by day", filterAria: "Filter days",
+    chips: [["all","All"],["tx","Texas"],["la","Louisiana"]],
+    empty: "No days match this filter.",
+    drive: (h, oneWay) => `Driving: about ${h} hr ${oneWay ? "one way" : "in total"}`,
+    guide: "Guide →",
+    dow: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mon: {12:"Dec",1:"Jan"},
+    datesTitle: "Dates that shape the plan",
+    dates: [["Dec 21","Fort Worth cattle drive, usually 4 p.m."],["Dec 23","Last day the Texas Capitol is open before Christmas; supermoon rises 5:15 p.m."],["Dec 24–25","Both state capitols closed; Christmas on the River Walk"],["Dec 26","Missions stamp at 9 a.m., then Space Center Houston"],["Dec 28","Louisiana Capitol from 8 a.m., then flights home from New Orleans"]],
+    todoTitle: "To book", progress: (d, t) => `${d} of ${t} booked`,
+    footer: "Flights from Google Flights, hotels from Priceline (before tax, 1 room, 2 adults) and the car from Costco Travel, all checked Nov 27, 2026. Moonrise and sunset are calculated for Austin and San Antonio (Central time). Checklist ticks are saved only in your own browser.",
+  },
+  zh: {
+    docTitle: "德州和路易斯安那寒假之旅",
+    eyebrow: "2026年12月21–28日 · 7晚 · 2人分别从麦迪逊和纽约出发",
+    h1: "德州自驾之旅 <span>’26</span>",
+    lede: "从达拉斯开到新奥尔良的七晚：沃斯堡看长角牛，韦科看猛犸象，奥斯汀看德州议会大厦和圣诞超级月亮，在圣安东尼奥的河滨步道过圣诞，休斯顿看任务控制中心，拉斐特吃卡津午饭，巴吞鲁日看路易斯安那议会大厦。",
+    facts: [["5","座城市"],["2","座州议会大厦"],["3","个公园印章"],["1","次超级月亮"]],
+    glance: "行程总览",
+    cat: { mead:"达拉斯–沃斯堡", zion:"奥斯汀", dv:"圣安东尼奥", sky:"休斯顿", flex:"路易斯安那" },
+    daysTitle: "每日行程", filterAria: "筛选日期",
+    chips: [["all","全部"],["tx","德州"],["la","路易斯安那"]],
+    empty: "没有符合筛选条件的日期。",
+    drive: (h, oneWay) => `开车：${oneWay ? "单程" : "合计"}约${h}小时`,
+    guide: "指南 →",
+    dow: ["周日","周一","周二","周三","周四","周五","周六"], mon: {12:"12月",1:"1月"},
+    datesTitle: "影响计划的关键日期",
+    dates: [["12月21日","沃斯堡赶牛表演，通常下午4点"],["12月23日","德州议会大厦圣诞前最后开放日；超级月亮下午5:15升起"],["12月24–25日","两座州议会大厦都关门；在河滨步道过圣诞"],["12月26日","上午9点传教站盖章，然后去休斯顿太空中心"],["12月28日","路易斯安那议会大厦上午8点开门，然后从新奥尔良飞回家"]],
+    todoTitle: "待预订", progress: (d, t) => `已订 ${d} / ${t}`,
+    footer: "机票价格来自Google Flights，酒店来自Priceline（税前，一间房两人），租车来自Costco Travel，均于2026年11月27日查询。月出和日落按奥斯汀和圣安东尼奥（中部时间）计算。清单的勾选只保存在你自己的浏览器里。",
+  },
+};
+
+const esc = Site.esc;
+const CHECK_KEY = "texas-trip-checks";
+let filter = "all";
+let saved = {};
+try { saved = JSON.parse(Site.store.get(CHECK_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+const matches = (cat, f) => f === "all" || (f === "tx" ? ["mead","zion","dv","sky"].includes(cat) : cat === "flex");
+
+function render(t, lang) {
+  document.getElementById("facts").innerHTML = t.facts.map(([n, l]) => `<span><b>${n}</b>${esc(l)}</span>`).join("");
+  document.getElementById("legend").innerHTML = CATS.map(c => `<span class="c-${c}"><i></i>${esc(t.cat[c])}</span>`).join("");
+  document.getElementById("chips").setAttribute("aria-label", t.filterAria);
+  document.getElementById("chips").innerHTML = t.chips.map(([k, l]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filter}">${esc(l)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => setFilter(c.dataset.f)));
+
+  const strip = document.getElementById("strip"), list = document.getElementById("days");
+  strip.innerHTML = ""; list.innerHTML = "";
+  DAYS.forEach(day => {
+    const c = day[lang], dow = t.dow[day.w], mon = t.mon[day.m];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = `cell c-${day.cat}`;
+    b.setAttribute("aria-label", `${dow} ${mon} ${day.d}: ${c.title}`);
+    b.innerHTML = `<span>${esc(dow)}</span><span class="n">${day.d}</span><span class="t">${esc(c.tag)}</span>`;
+    b.addEventListener("click", () => { setFilter("all"); document.getElementById(day.id).scrollIntoView({ block: "start" }); });
+    strip.appendChild(b);
+
+    const li = document.createElement("li");
+    li.className = `day c-${day.cat}`; li.id = day.id; li.dataset.cat = day.cat;
+    const guideHref = day.guide === "sky" ? "sky.html" : day.guide ? `parks.html#${day.guide}` : "";
+    li.innerHTML = `
+      <div class="date"><span>${esc(dow)}</span><span class="num">${day.d}</span><span>${esc(mon)}</span></div>
+      <div class="dbody">
+        <div class="where"><span class="tag">${esc(c.tag)}</span><span class="park">${esc(c.park)}</span>${c.iconic ? `<span class="iconic">★ ${esc(c.iconic)}</span>` : ""}${guideHref ? `<a class="guide" href="${guideHref}">${t.guide}</a>` : ""}</div>
+        <h3>${esc(c.title)}</h3>
+        <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+        ${c.note ? `<div class="note">${esc(c.note)}</div>` : ""}
+        ${day.drive ? `<div class="drive">${esc(t.drive(day.drive, day.oneWay))}</div>` : ""}
+      </div>`;
+    list.appendChild(li);
+  });
+  const empty = document.createElement("li");
+  empty.className = "empty"; empty.id = "empty"; empty.textContent = t.empty;
+  list.appendChild(empty);
+  setFilter(filter);
+
+  document.getElementById("dates").innerHTML = t.dates.map(([d, x]) => `<dt>${esc(d)}</dt><dd>${esc(x)}</dd>`).join("");
+  const checksEl = document.getElementById("checks"); checksEl.innerHTML = "";
+  CHECKS.forEach(item => {
+    const [label, sub] = item[lang];
+    const li = document.createElement("li");
+    li.innerHTML = `<label class="check" for="chk-${item.id}"><input type="checkbox" id="chk-${item.id}" ${saved[item.id] ? "checked" : ""}><span class="cbox" aria-hidden="true"></span><span class="txt">${esc(label)}<small>${esc(sub)}</small></span></label>`;
+    li.querySelector("input").addEventListener("change", e => { saved[item.id] = e.target.checked; Site.store.set(CHECK_KEY, JSON.stringify(saved)); progress(t); });
+    checksEl.appendChild(li);
+  });
+  progress(t);
+}
+function progress(t) { document.getElementById("progress").textContent = t.progress(CHECKS.filter(c => saved[c.id]).length, CHECKS.length); }
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === f)));
+  let shown = 0;
+  document.querySelectorAll(".day").forEach(li => { const m = matches(li.dataset.cat, f); li.hidden = !m; if (m) shown++; });
+  const e = document.getElementById("empty"); if (e) e.hidden = shown > 0;
+}
+Site.init(UI, render);
+</script>
+</body>
+</html>
