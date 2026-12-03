@@ -131,8 +131,8 @@ table.b tfoot td.r { font-family: var(--display); font-size: 20px; }
 
 <script>
 const PEOPLE = 2, DAYS = 8;
-// Hotel totals for 1 room, 2 adults: Priceline prices (Nov 27, 2026) plus ~16% Texas / ~13% Louisiana hotel tax.
-const DEFAULTS = { fMsn: 903, fNyc: 534, hD: 148, hA: 242, hS: 176, hH: 148, hB: 92, park: 180, car: 563, food: 60 };
+// Hotel totals for 1 room, 2 adults: Priceline prices (rechecked Dec 3, 2026) plus ~16% Texas / ~13% Louisiana hotel tax.
+const DEFAULTS = { fMsn: 882, fNyc: 582, hD: 148, hA: 242, hS: 176, hH: 148, hB: 92, park: 180, car: 629, food: 60 };
 const CATS = ["travel","stay","food"];
 const UI = {
   en: {
@@ -146,16 +146,16 @@ const UI = {
     barAria: "Share of the average per-person cost by category",
     ctlTitle: "Your choices",
     flightLabel: "Flights, per person (two one-ways)",
-    fMsnL: "Madison: nonstop to Dallas 7:00 a.m. Dec 21 ($543) + New Orleans home 6:54 p.m. Dec 28 ($360)",
-    fNycL: "New York: Newark–Dallas nonstop 6:15 a.m. Dec 21 ($303) + New Orleans–LaGuardia 5:25 p.m. Dec 28 ($231)",
-    flightHint: "Google Flights, Nov 27. Earlier flights home are cheaper (Madison 2:20 p.m., $299) but cut the New Orleans afternoon. Cheapest fares are usually basic economy.",
+    fMsnL: "Madison: nonstop to Dallas 7:00 a.m. Dec 21 ($543) + New Orleans home 5:45 p.m. Dec 28 ($339)",
+    fNycL: "New York: Newark–Dallas nonstop 6:15 a.m. Dec 21 ($358) + New Orleans–JFK nonstop 6:20 p.m. Dec 28 ($224)",
+    flightHint: "Google Flights, Dec 3. Earlier flights home are a bit cheaper (Madison 2:20 p.m., $309) but cut the New Orleans afternoon. Cheapest fares are usually basic economy.",
     hotelLabel: "Hotels, 1 room, total per stay (with tax)",
     hD: "Dec 21 · Dallas, Hyatt Regency (1 night)", hA: "Dec 22–23 · Austin, Hyatt Centric Congress Ave (2 nights)", hS: "Dec 24–25 · San Antonio, Sonesta ES Suites Alamo Plaza (2 nights)", hH: "Dec 26 · Houston, Hilton Americas (1 night)", hB: "Dec 27 · Baton Rouge, Hotel Indigo (1 night)",
     hotelHint: "Priceline before tax: $128, $209, $152, $128 and $81. Totals here add about 16% hotel tax in Texas and 13% in Louisiana (estimates).",
     parkLabel: "Hotel parking, all stops",
     parkHint: "Downtown hotels usually charge to park overnight, often $25–50 a night. This is an estimate; check each hotel.",
     carLabel: "One-way rental car + gas, both travelers",
-    carHint: "Costco Travel: Alamo compact SUV, Dallas airport Dec 21 → New Orleans airport Dec 28, $463 with taxes, extra driver included; plus ~$100 gas for ~1,000 miles.",
+    carHint: "Costco Travel: compact SUV, Dallas airport Dec 21 → New Orleans airport Dec 28, $529 with taxes for a 3:30 p.m. return, extra driver included; plus ~$100 gas for ~1,000 miles.",
     foodLabel: "Food, per person per day",
     reset: "Reset to suggested values",
     itemsTitle: "Line by line", thItem: "Item", thPer: "Per person", footTotal: "Total per person",
@@ -172,7 +172,7 @@ const UI = {
       food: ["Food", v => `${v} a day × 8 days, BBQ and Cajun included`],
     },
     range: (a, b) => a === b ? a : `${a} – ${b}`,
-    footer: "Flights from Google Flights, hotels from Priceline and the car from Costco Travel, all checked Nov 27, 2026; hotel tax, parking, gas and food are estimates. Your choices are saved only in your own browser.",
+    footer: "Flights from Google Flights, hotels from Priceline and the car from Costco Travel, all rechecked Dec 3, 2026; hotel tax, parking, gas and food are estimates. Your choices are saved only in your own browser.",
   },
   zh: {
     docTitle: "德州旅行预算",
@@ -185,16 +185,16 @@ const UI = {
     barAria: "人均花费按类别的占比",
     ctlTitle: "你的选择",
     flightLabel: "机票，每人（两段单程）",
-    fMsnL: "麦迪逊：12月21日早上7:00直飞达拉斯（$543）+ 28日晚上6:54从新奥尔良回（$360）",
-    fNycL: "纽约：12月21日早上6:15纽瓦克直飞达拉斯（$303）+ 28日下午5:25新奥尔良飞拉瓜迪亚（$231）",
-    flightHint: "Google Flights，11月27日查询。早一点的回程更便宜（麦迪逊下午2:20，$299），但会少掉在新奥尔良的下午。最便宜的通常是基础经济舱。",
+    fMsnL: "麦迪逊：12月21日早上7:00直飞达拉斯（$543）+ 28日下午5:45从新奥尔良回（$339）",
+    fNycL: "纽约：12月21日早上6:15纽瓦克直飞达拉斯（$358）+ 28日晚上6:20新奥尔良直飞肯尼迪机场（$224）",
+    flightHint: "Google Flights，12月3日查询。早一点的回程稍便宜（麦迪逊下午2:20，$309），但会少掉在新奥尔良的下午。最便宜的通常是基础经济舱。",
     hotelLabel: "酒店，一间房，每段合计（含税）",
     hD: "12月21日 · 达拉斯，Hyatt Regency（1晚）", hA: "12月22–23日 · 奥斯汀，Hyatt Centric国会大道（2晚）", hS: "12月24–25日 · 圣安东尼奥，Sonesta ES Suites阿拉莫广场（2晚）", hH: "12月26日 · 休斯顿，Hilton Americas（1晚）", hB: "12月27日 · 巴吞鲁日，Hotel Indigo（1晚）",
     hotelHint: "Priceline税前价：$128、$209、$152、$128和$81。这里的合计加上了德州约16%、路易斯安那约13%的酒店税（估算）。",
     parkLabel: "酒店停车，所有站",
     parkHint: "市中心酒店过夜停车通常收费，常见每晚$25–50。这是估算，请逐家确认。",
     carLabel: "单程租车 + 油费，两人合计",
-    carHint: "Costco Travel：Alamo紧凑型SUV，12月21日达拉斯机场取 → 28日新奥尔良机场还，含税$463，含第二司机；加约1,600公里油费约$100。",
+    carHint: "Costco Travel：紧凑型SUV，12月21日达拉斯机场取 → 28日新奥尔良机场还，下午3:30还车含税$529，含第二司机；加约1,600公里油费约$100。",
     foodLabel: "餐饮，每人每天",
     reset: "恢复建议值",
     itemsTitle: "明细", thItem: "项目", thPer: "每人", footTotal: "每人合计",
@@ -211,7 +211,7 @@ const UI = {
       food: ["餐饮", v => `每天 ${v} × 8天，含烧烤和卡津菜`],
     },
     range: (a, b) => a === b ? a : `${a} – ${b}`,
-    footer: "机票价格来自Google Flights、酒店来自Priceline、租车来自Costco Travel，均于2026年11月27日查询；酒店税、停车、油费和餐饮为估算。你的选择只保存在你自己的浏览器里。",
+    footer: "机票价格来自Google Flights、酒店来自Priceline、租车来自Costco Travel，均于2026年12月3日复查；酒店税、停车、油费和餐饮为估算。你的选择只保存在你自己的浏览器里。",
   },
 };
 

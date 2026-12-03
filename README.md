@@ -8,6 +8,6 @@ A bilingual (English / 中文) trip site for a Dec 21–28, 2026 road trip from 
 
 The route: Dallas and Fort Worth → Waco → Austin (Texas Capitol, supermoon on Dec 23) → San Antonio (Christmas on the River Walk) → Houston (Space Center) → Lafayette → Baton Rouge (Louisiana Capitol) → New Orleans.
 
-Prices were checked Nov 27, 2026: flights on Google Flights, hotels on Priceline and the rental car on Costco Travel. Hotel tax, parking, gas and food are estimates. Checklist ticks and budget choices are saved only in the visitor's own browser.
+Prices were rechecked Dec 3, 2026: flights on Google Flights, hotels on Priceline and the rental car on Costco Travel. Hotel tax, parking, gas and food are estimates. Checklist ticks and budget choices are saved only in the visitor's own browser.
 
 Served with GitHub Pages from the `main` branch.
