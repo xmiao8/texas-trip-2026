@@ -92,7 +92,6 @@ table.b tfoot td.r { font-family: var(--display); font-size: 20px; }
       </div>
       <div class="field">
         <span class="flabel" data-i18n="hotelLabel"></span>
-        <div class="field"><label for="h-m" class="hint" data-i18n="hM"></label><div class="money"><input type="number" id="h-m" min="0" step="10" inputmode="numeric"></div></div>
         <div class="field"><label for="h-d" class="hint" data-i18n="hD"></label><div class="money"><input type="number" id="h-d" min="0" step="10" inputmode="numeric"></div></div>
         <div class="field"><label for="h-a" class="hint" data-i18n="hA"></label><div class="money"><input type="number" id="h-a" min="0" step="10" inputmode="numeric"></div></div>
         <div class="field"><label for="h-s" class="hint" data-i18n="hS"></label><div class="money"><input type="number" id="h-s" min="0" step="10" inputmode="numeric"></div></div>
@@ -131,7 +130,7 @@ table.b tfoot td.r { font-family: var(--display); font-size: 20px; }
 <script>
 const PEOPLE = 2;
 // Hotel totals for 1 room, 2 adults: Priceline prices (rechecked Dec 3, 2026) plus ~16% Texas / ~13% Louisiana hotel tax.
-const DEFAULTS = { fMsn: 309, chi: 160, fNyc: 582, hM: 0, hD: 148, hA: 242, hS: 176, hH: 148, hB: 92, park: 180, car: 629 };
+const DEFAULTS = { fMsn: 336, chi: 70, fNyc: 582, hD: 148, hA: 242, hS: 176, hH: 148, hB: 92, park: 180, car: 629 };
 const CATS = ["travel","stay"];
 const UI = {
   en: {
@@ -145,9 +144,9 @@ const UI = {
     barAria: "Share of the average per-person cost by category",
     ctlTitle: "Your choices",
     flightLabel: "Flights, per person (two one-ways)",
-    fMsnL: "Madison traveler via Chicago Midway: nonstop to Dallas 6:01 a.m. Dec 21 ($118) + New Orleans–Midway nonstop 6:05 p.m. Dec 28 ($191)",
+    fMsnL: "Madison traveler via O’Hare: nonstop to Dallas 8:37 a.m. Dec 21 ($135) + New Orleans–O’Hare 3:30 p.m. Dec 28, 1 stop ($201)",
     fNycL: "New York: Newark–Dallas nonstop 6:15 a.m. Dec 21 ($358) + New Orleans–JFK nonstop 6:20 p.m. Dec 28 ($224)",
-    flightHint: "Google Flights, Dec 3. Flying from Madison instead would be $882 in fares. Cheapest fares are usually basic economy.",
+    flightHint: "Google Flights, Dec 3. Flying from Madison instead would be $882; from Chicago Midway, $309 but with a 6:01 a.m. departure. Cheapest fares are usually basic economy.",
     hotelLabel: "Hotels, 1 room, total per stay (with tax)",
     hD: "Dec 21 · Dallas, Hyatt Regency (1 night)", hA: "Dec 22–23 · Austin, Hyatt Centric Congress Ave (2 nights)", hS: "Dec 24–25 · San Antonio, Sonesta ES Suites Alamo Plaza (2 nights)", hH: "Dec 26 · Houston, Hilton Americas (1 night)", hB: "Dec 27 · Baton Rouge, Hotel Indigo (1 night)",
     hotelHint: "Priceline before tax: $128, $209, $152, $128 and $81. Totals here add about 16% hotel tax in Texas and 13% in Louisiana (estimates).",
@@ -155,13 +154,12 @@ const UI = {
     parkHint: "Downtown hotels usually charge to park overnight, often $25–50 a night. This is an estimate; check each hotel.",
     carLabel: "One-way rental car + gas, both travelers",
     carHint: "Costco Travel: compact SUV, Dallas airport Dec 21 → New Orleans airport Dec 28, $529 with taxes for a 3:30 p.m. return, extra driver included; plus ~$100 gas for ~1,000 miles.",
-    chiL: "Madison traveler: getting to and from Midway (economy parking ~$120 for 8 days + gas ~$40), or the Van Galder bus",
-    hM: "Dec 20 · optional night near Midway for the 6:01 a.m. flight (Madison traveler only, ~$100)",
+    chiL: "Madison traveler: Van Galder bus Madison ↔ O’Hare, both ways (roughly $22–45 each way; check the fare)",
     reset: "Reset to suggested values",
     itemsTitle: "Line by line", thItem: "Item", thPer: "Per person", footTotal: "Total per person",
     groups: { travel:"Getting there & around", stay:"Staying", daily:"Day to day" },
     rows: {
-      flight: ["Flights", (a, b) => `Madison traveler ${a} (via Chicago Midway) · New York ${b}`],
+      flight: ["Flights", (a, b) => `Madison traveler ${a} (via O’Hare) · New York ${b}`],
       car: ["Rental car + gas", v => `${v} for the car and gas, split 2 ways`],
       d: ["Dallas hotel", v => `Dec 21, ${v}, split 2 ways`],
       a: ["Austin hotel", v => `Dec 22–23, ${v}, split 2 ways`],
@@ -169,8 +167,7 @@ const UI = {
       h: ["Houston hotel", v => `Dec 26, ${v}, split 2 ways`],
       b: ["Baton Rouge hotel", v => `Dec 27, ${v}, split 2 ways`],
       park: ["Hotel parking", v => `${v} estimated for 7 nights, split 2 ways`],
-      chi: ["Getting to Midway", v => `Madison traveler only: ${v} for parking and gas`],
-      m: ["Night near Midway (optional)", v => `Dec 20, Madison traveler only: ${v}`],
+      chi: ["Bus to O’Hare and back", v => `Madison traveler only: ${v} for the Van Galder bus`],
     },
     range: (a, b) => a === b ? a : `${a} – ${b}`,
     footer: "Flights from Google Flights, hotels from Priceline and the car from Costco Travel, all rechecked Dec 3, 2026; hotel tax, parking and gas are estimates. Your choices are saved only in your own browser.",
@@ -186,9 +183,9 @@ const UI = {
     barAria: "人均花费按类别的占比",
     ctlTitle: "你的选择",
     flightLabel: "机票，每人（两段单程）",
-    fMsnL: "麦迪逊同行人经芝加哥中途机场：12月21日早上6:01直飞达拉斯（$118）+ 28日晚上6:05新奥尔良直飞中途机场（$191）",
+    fMsnL: "麦迪逊同行人经奥黑尔：12月21日早上8:37直飞达拉斯（$135）+ 28日下午3:30新奥尔良飞奥黑尔，经停一次（$201）",
     fNycL: "纽约：12月21日早上6:15纽瓦克直飞达拉斯（$358）+ 28日晚上6:20新奥尔良直飞肯尼迪机场（$224）",
-    flightHint: "Google Flights，12月3日查询。如果从麦迪逊直接飞，机票要$882。最便宜的通常是基础经济舱。",
+    flightHint: "Google Flights，12月3日查询。如果从麦迪逊直接飞，机票要$882；从芝加哥中途机场是$309，但早上6:01起飞。最便宜的通常是基础经济舱。",
     hotelLabel: "酒店，一间房，每段合计（含税）",
     hD: "12月21日 · 达拉斯，Hyatt Regency（1晚）", hA: "12月22–23日 · 奥斯汀，Hyatt Centric国会大道（2晚）", hS: "12月24–25日 · 圣安东尼奥，Sonesta ES Suites阿拉莫广场（2晚）", hH: "12月26日 · 休斯顿，Hilton Americas（1晚）", hB: "12月27日 · 巴吞鲁日，Hotel Indigo（1晚）",
     hotelHint: "Priceline税前价：$128、$209、$152、$128和$81。这里的合计加上了德州约16%、路易斯安那约13%的酒店税（估算）。",
@@ -196,13 +193,12 @@ const UI = {
     parkHint: "市中心酒店过夜停车通常收费，常见每晚$25–50。这是估算，请逐家确认。",
     carLabel: "单程租车 + 油费，两人合计",
     carHint: "Costco Travel：紧凑型SUV，12月21日达拉斯机场取 → 28日新奥尔良机场还，下午3:30还车含税$529，含第二司机；加约1,600公里油费约$100。",
-    chiL: "麦迪逊同行人：往返中途机场（经济停车8天约$120 + 油费约$40），或坐Van Galder大巴",
-    hM: "12月20日 · 可选：为早上6:01的航班在中途机场附近住一晚（仅麦迪逊同行人，约$100）",
+    chiL: "麦迪逊同行人：麦迪逊往返奥黑尔的Van Galder大巴（单程约$22–45，请确认票价）",
     reset: "恢复建议值",
     itemsTitle: "明细", thItem: "项目", thPer: "每人", footTotal: "每人合计",
     groups: { travel:"交通", stay:"住宿", daily:"日常" },
     rows: {
-      flight: ["机票", (a, b) => `麦迪逊同行人 ${a}（经芝加哥中途机场）· 纽约 ${b}`],
+      flight: ["机票", (a, b) => `麦迪逊同行人 ${a}（经奥黑尔）· 纽约 ${b}`],
       car: ["租车 + 油费", v => `租车和油费共 ${v}，两人平摊`],
       d: ["达拉斯酒店", v => `12月21日，${v}，两人平摊`],
       a: ["奥斯汀酒店", v => `12月22–23日，${v}，两人平摊`],
@@ -210,22 +206,21 @@ const UI = {
       h: ["休斯顿酒店", v => `12月26日，${v}，两人平摊`],
       b: ["巴吞鲁日酒店", v => `12月27日，${v}，两人平摊`],
       park: ["酒店停车", v => `7晚估算 ${v}，两人平摊`],
-      chi: ["往返中途机场", v => `仅麦迪逊同行人：停车和油费 ${v}`],
-      m: ["中途机场附近住一晚（可选）", v => `12月20日，仅麦迪逊同行人：${v}`],
+      chi: ["往返奥黑尔大巴", v => `仅麦迪逊同行人：Van Galder大巴 ${v}`],
     },
     range: (a, b) => a === b ? a : `${a} – ${b}`,
     footer: "机票价格来自Google Flights、酒店来自Priceline、租车来自Costco Travel，均于2026年12月3日复查；酒店税、停车和油费为估算。你的选择只保存在你自己的浏览器里。",
   },
 };
 
-const KEY = "texas-trip-budget-v3"; // v3: travel + lodging only
+const KEY = "texas-trip-budget-v4"; // v4: Madison traveler via O’Hare by bus
 let state = { ...DEFAULTS };
 try { const s = JSON.parse(Site.store.get(KEY) || "null"); if (s) state = { ...DEFAULTS, ...s }; } catch (e) {}
 const $ = id => document.getElementById(id);
 const money = v => "$" + Math.round(v).toLocaleString("en-US");
 const num = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; };
 const save = () => Site.store.set(KEY, JSON.stringify(state));
-const INPUTS = [["f-msn","fMsn"],["chi","chi"],["f-nyc","fNyc"],["h-m","hM"],["h-d","hD"],["h-a","hA"],["h-s","hS"],["h-h","hH"],["h-b","hB"],["park","park"],["car","car"]];
+const INPUTS = [["f-msn","fMsn"],["chi","chi"],["f-nyc","fNyc"],["h-d","hD"],["h-a","hA"],["h-s","hS"],["h-h","hH"],["h-b","hB"],["park","park"],["car","car"]];
 let T = null;
 
 function compute() {
@@ -234,10 +229,10 @@ function compute() {
     d: num(state.hD) / PEOPLE, a: num(state.hA) / PEOPLE, s: num(state.hS) / PEOPLE, h: num(state.hH) / PEOPLE, b: num(state.hB) / PEOPLE,
   };
   const shared = Object.values(c).reduce((x, y) => x + y, 0);
-  const own = num(state.chi) + num(state.hM);
+  const own = num(state.chi);
   const msn = shared + num(state.fMsn) + own, nyc = shared + num(state.fNyc);
   const avgFlight = (num(state.fMsn) + num(state.fNyc)) / 2;
-  const cats = { travel: avgFlight + num(state.chi) / PEOPLE + c.car, stay: c.d + c.a + c.s + c.h + c.b + c.park + num(state.hM) / PEOPLE };
+  const cats = { travel: avgFlight + num(state.chi) / PEOPLE + c.car, stay: c.d + c.a + c.s + c.h + c.b + c.park };
   return { c, msn, nyc, group: Math.round(msn) + Math.round(nyc), cats };
 }
 
@@ -259,7 +254,6 @@ function renderNumbers() {
     row("travel","chi", money(num(state.chi)), R.chi[1](money(num(state.chi)))),
     row("travel","car", money(c.car), R.car[1](money(num(state.car)))),
     g("stay"),
-    ...(num(state.hM) ? [row("stay","m", money(num(state.hM)), R.m[1](money(num(state.hM))))] : []),
     row("stay","d", money(c.d), R.d[1](money(num(state.hD)))),
     row("stay","a", money(c.a), R.a[1](money(num(state.hA)))),
     row("stay","s", money(c.s), R.s[1](money(num(state.hS)))),
