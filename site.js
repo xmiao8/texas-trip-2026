@@ -1,6 +1,6 @@
 // Texas & Louisiana trip — shared language handling and navigation.
 window.Site = (() => {
-  const LANG_KEY = "texas-trip-lang-v2"; // v2: English default, ignores earlier auto-picked choices
+  const LANG_KEY = "texas-trip-lang";
   const COMMON = {
     en: { toggle: "中文", toggleAria: "切换到中文", navAria: "Pages", navItin: "Itinerary", navFlights: "Flights", navParks: "Parks & sights", navFood: "Food", navSky: "Sky", navBudget: "Budget", navAsk: "Ask" },
     zh: { toggle: "English", toggleAria: "Switch to English", navAria: "页面", navItin: "行程", navFlights: "机票", navParks: "公园与景点", navFood: "美食", navSky: "星空", navBudget: "预算", navAsk: "提问" },
@@ -13,7 +13,8 @@ window.Site = (() => {
   function detect() {
     if (location.hash === "#zh" || location.hash === "#en") { const l = location.hash.slice(1); store.set(LANG_KEY, l); return l; }
     const s = store.get(LANG_KEY); if (s === "zh" || s === "en") return s;
-    return "en"; // English by default; the toggle or a #zh link switches to Chinese.
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    return langs.some(l => /^zh\b/i.test(l)) ? "zh" : "en";
   }
   let lang = detect();
   function init(UI, render) {
