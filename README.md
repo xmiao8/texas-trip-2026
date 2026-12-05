@@ -1,15 +1,15 @@
-# Texas & Louisiana Winter Trip '26
+# Texas Winter Trip '26
 
-A bilingual (English / 中文) trip site for a Dec 21–28, 2026 road trip from Dallas to New Orleans for two travelers, one from Madison and one from New York.
+A bilingual (English / 中文) trip site for a Dec 21–28, 2026 road trip from Houston to Dallas for three travelers, two from Madison and one from New York.
 
 - `index.html`: day-by-day itinerary, key dates and a booking checklist
-- `map.html`: route map (Leaflet + OpenStreetMap tiles) with each day's drive, overnight stops, capitols and sights
+- `map.html`: route map (Leaflet + OpenStreetMap tiles) with each day's drive, overnight stops, the Texas Capitol and sights
 - `route.json`: simplified driving route per day from OSRM, used by the map
-- `budget.html`: per-person budget calculator
+- `budget.html`: per-person budget calculator (travel and lodging)
 - `site.css`, `site.js`: shared styles, language switching and navigation
 
-The route: Dallas and Fort Worth → Waco → Austin (Texas Capitol, supermoon on Dec 23) → San Antonio (Christmas on the River Walk) → Houston (Space Center) → Lafayette → Baton Rouge (Louisiana Capitol) → New Orleans.
+The route: Houston → friends in Katy → the Painted Churches, Shiner and Luling → San Antonio (Seguin cattle auction, supermoon on Dec 23, Burnt Bean Co., Christmas Eve on the River Walk) → Austin (Texas Capitol, LeRoy and Lewis) → Fort Worth (Cattlemen's, the Stockyards rodeo, Billy Bob's) → Goldee's → Dallas (Sixth Floor Museum) → home from DFW.
 
-Prices were rechecked Dec 3, 2026: flights on Google Flights, hotels on Priceline and the rental car on Costco Travel. Hotel tax, parking, gas and food are estimates. Checklist ticks and budget choices are saved only in the visitor's own browser.
+Prices were checked Dec 4, 2026: flights on Google Flights, hotels on Priceline and the rental car on Costco Travel. Parking and gas are estimates. Checklist ticks and budget choices are saved only in the visitor's own browser.
 
 Served with GitHub Pages from the `main` branch.
