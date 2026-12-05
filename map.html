@@ -228,7 +228,7 @@ let ready = false;
 const site = Site.init(UI, (t, lang) => { if (!ready) return; render(t, lang); });
 const t0 = { ...UI[Site.lang] };
 initMap(t0);
-fetch("route.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ROUTE = j; ready = true; site.rerender(); });
+fetch("route.json?v=houston-dallas").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ROUTE = j; ready = true; site.rerender(); });
 </script>
 </body>
 </html>
