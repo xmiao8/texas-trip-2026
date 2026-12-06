@@ -84,7 +84,7 @@ const DAYS = [
     { t:"sight", ll:[29.6807,-97.6478], en:["City Market, Luling","Old-school barbecue since 1958 (lunch; cash)"], zh:["卢林City Market","1958年开到现在的老派烧烤（午饭；现金）"] },
     { t:"sight", ll:[29.5520,-97.9330], en:["Seguin Cattle Co.","Wednesday sale day; call ahead for the start time"], zh:["Seguin Cattle Co.","周三拍卖日；提前打电话问几点开始"] },
     { t:"sight", ll:[29.4189,-98.4840], en:["Tower of the Americas","Watch the supermoon rise at 5:21 p.m."], zh:["美洲塔","下午5:21看超级月亮升起"] },
-    { t:"stay", n:3, ll:[29.4253,-98.4866], en:["Sonesta ES Suites Alamo Plaza","Nights 3–4, a block from the River Walk"], zh:["Sonesta ES Suites阿拉莫广场","第3–4晚，离河滨步道一个街区"] } ] },
+    { t:"stay", n:3, ll:[29.4230,-98.4770], en:["Holiday Inn Express Rivercenter Area","Nights 3–4; free parking, ~15 min walk to the River Walk"], zh:["Holiday Inn Express Rivercenter Area","第3–4晚；免费停车，走路约15分钟到河滨步道"] } ] },
   { id:"d4", d:24, w:4, cat:"dv", en:"Burnt Bean Co. · missions · Christmas Eve", zh:"Burnt Bean Co. · 传教站 · 平安夜", stops:[
     { t:"sight", ll:[29.5690,-97.9651], en:["Burnt Bean Co., Seguin","No. 1 barbecue in Texas; line up by 9:30 for 11 a.m."], zh:["塞金Burnt Bean Co.","德州第一烧烤；11点开门，9:30前排队"] },
     { t:"sight", ll:[29.3617,-98.4797], en:["Mission San José","San Antonio Missions, UNESCO World Heritage; NPS stamp"], zh:["圣何塞传教站","圣安东尼奥传教站，世界遗产；国家公园印章"] },
@@ -92,7 +92,7 @@ const DAYS = [
     { t:"sight", ll:[29.4220,-98.4890], en:["River Walk","Christmas lights and river barges"], zh:["河滨步道","圣诞灯光和游船"] } ] },
   { id:"d5", d:25, w:5, cat:"zion", en:"San Antonio → Austin", zh:"圣安东尼奥 → 奥斯汀", stops:[
     { t:"sight", ll:[29.4246,-98.4945], en:["San Fernando Cathedral","The oldest cathedral in Texas"], zh:["圣费尔南多大教堂","德州最老的天主教堂"] },
-    { t:"stay", n:5, ll:[30.2652,-97.7434], en:["Hyatt Place Austin Downtown","Nights 5–6, walking distance to the Capitol"], zh:["Hyatt Place Austin Downtown","第5–6晚，走路到议会大厦"] } ] },
+    { t:"stay", n:5, ll:[30.2580,-97.7365], en:["Holiday Inn Austin Town Lake","Nights 5–6; free garage parking, on Lady Bird Lake"], zh:["Holiday Inn Austin Town Lake","第5–6晚；免费车库停车，在伯德夫人湖畔"] } ] },
   { id:"d6", d:26, w:6, cat:"zion", en:"Austin", zh:"奥斯汀", stops:[
     { t:"cap", ll:[30.2747,-97.7404], en:["Texas State Capitol","Free guided tours from 9:30 a.m."], zh:["德克萨斯州议会大厦","免费导览上午9:30起"] },
     { t:"sight", ll:[30.2010,-97.7847], en:["LeRoy and Lewis Barbecue","No. 2 in Texas; Michelin-starred (lunch)"], zh:["LeRoy and Lewis Barbecue","德州第二；米其林一星（午饭）"] },
@@ -103,7 +103,7 @@ const DAYS = [
     { t:"sight", ll:[32.7887,-97.3486], en:["Cowtown Coliseum","Stockyards Championship Rodeo, 1:30 p.m."], zh:["Cowtown Coliseum","Stockyards Championship Rodeo，下午1:30"] },
     { t:"sight", ll:[32.7895,-97.3475], en:["Cattlemen’s Steak House","Steak dinner, since 1947"], zh:["Cattlemen’s Steak House","牛排晚饭，1947年开业"] },
     { t:"sight", ll:[32.7915,-97.3509], en:["Billy Bob’s Texas","The “world’s largest honky-tonk”"], zh:["Billy Bob’s Texas","“世界最大的乡村酒吧”"] },
-    { t:"stay", n:7, ll:[32.7905,-97.3470], en:["Courtyard Fort Worth Historic Stockyards","Night 7, walkable to the rodeo and dinner"], zh:["Courtyard Fort Worth Historic Stockyards","第7晚，走路到牛仔竞技和晚饭"] } ] },
+    { t:"stay", n:7, ll:[32.7585,-97.3270], en:["avid hotel Fort Worth Downtown","Night 7; free parking, ~10 min drive to the Stockyards"], zh:["avid hotel Fort Worth Downtown","第7晚；免费停车，开车约10分钟到牲畜交易区"] } ] },
   { id:"d8", d:28, w:1, cat:"mead", en:"Fort Worth → Dallas → DFW Airport", zh:"沃斯堡 → 达拉斯 → 达拉斯沃斯堡机场", stops:[
     { t:"sight", ll:[32.7788,-96.8085], en:["Dealey Plaza","JFK Memorial and the grassy knoll (outdoors)"], zh:["迪利广场","肯尼迪纪念碑和草丘（户外）"] },
     { t:"sight", ll:[32.7766,-96.8000], en:["Pioneer Plaza","Bronze longhorn cattle drive"], zh:["先锋广场","铜铸长角牛群"] },
@@ -227,7 +227,7 @@ let ready = false;
 const site = Site.init(UI, (t, lang) => { if (!ready) return; render(t, lang); });
 const t0 = { ...UI[Site.lang] };
 initMap(t0);
-fetch("route.json?v=3").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ROUTE = j; ready = true; site.rerender(); });
+fetch("route.json?v=4").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ROUTE = j; ready = true; site.rerender(); });
 </script>
 </body>
 </html>
