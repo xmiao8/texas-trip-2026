@@ -74,46 +74,47 @@ ol.legs { list-style: none; margin: 0; padding: 0; }
 // Each day: date, city colour (site category), and the stops in driving order.
 // Stop types: stay (numbered overnight), sight, cap (state capitol), air (airport).
 const DAYS = [
-  { id:"d1", d:21, w:1, cat:"sky", en:"Houston → Katy", zh:"休斯顿 → 凯蒂", stops:[
-    { t:"air", ll:[29.9902,-95.3368], en:["Houston Intercontinental (IAH)","New York lands 10:58 a.m.; the Madison travelers land 12:20 p.m. and pick up the car"], zh:["休斯顿洲际机场（IAH）","纽约10:58到；麦迪逊同行人12:20到并取车"] },
+  { id:"d1", d:10, w:0, cat:"sky", en:"Houston → Katy", zh:"休斯顿 → 凯蒂", stops:[
+    { t:"air", ll:[29.9902,-95.3368], en:["Houston Intercontinental (IAH)","New York lands 10:49 a.m.; the Madison travelers land 1:32 p.m. and pick up the car"], zh:["休斯顿洲际机场（IAH）","纽约10:49到；麦迪逊同行人下午1:32到并取车"] },
     { t:"stay", n:1, ll:[29.7816,-95.7880], en:["Hyatt Place Houston/Katy","Nights 1–2; evening with friends in Katy"], zh:["Hyatt Place Houston/Katy","第1–2晚；晚上在凯蒂和朋友聚"] } ] },
-  { id:"d2", d:22, w:2, cat:"sky", en:"Space Center Houston", zh:"休斯顿太空中心", stops:[
+  { id:"d2", d:11, w:1, cat:"sky", en:"Space Center Houston", zh:"休斯顿太空中心", stops:[
     { t:"sight", ll:[29.5519,-95.0980], en:["Space Center Houston","NASA Tram Tour to Apollo Mission Control and the Saturn V"], zh:["休斯顿太空中心","NASA游览车去阿波罗任务控制中心和土星五号"] },
     { t:"sight", ll:[29.7057,-95.5440], en:["Chinatown, Bellaire Blvd","Dinner on the way back"], zh:["百利大道唐人街","回程吃晚饭"] } ] },
-  { id:"d3", d:23, w:3, cat:"dv", en:"Katy → Luling → Seguin → San Antonio", zh:"凯蒂 → 卢林 → 塞金 → 圣安东尼奥", stops:[
+  { id:"d3", d:12, w:2, cat:"dv", en:"Katy → Painted Churches → Luling → San Antonio", zh:"凯蒂 → 彩绘教堂 → 卢林 → 圣安东尼奥", stops:[
+    { t:"sight", ll:[29.6869,-96.9419], en:["St. Mary’s, High Hill","One of the Painted Churches near Schulenburg"], zh:["High Hill圣玛丽教堂","Schulenburg附近的彩绘教堂之一"] },
+    { t:"sight", ll:[29.6688,-97.0233], en:["St. Mary’s, Praha","Painted Church in a tiny Czech settlement"], zh:["Praha圣玛丽教堂","捷克小村里的彩绘教堂"] },
+    { t:"sight", ll:[29.4291,-97.1706], en:["Shiner","Kolaches, and the home of Shiner beer"], zh:["希纳","捷克馅饼kolache，Shiner啤酒的老家"] },
     { t:"sight", ll:[29.6807,-97.6478], en:["City Market, Luling","Old-school barbecue since 1958 (lunch; cash)"], zh:["卢林City Market","1958年开到现在的老派烧烤（午饭；现金）"] },
-    { t:"sight", ll:[29.5520,-97.9330], en:["Seguin Cattle Co.","Wednesday sale day; call ahead for the start time"], zh:["Seguin Cattle Co.","周三拍卖日；提前打电话问几点开始"] },
-    { t:"sight", ll:[29.4189,-98.4840], en:["Tower of the Americas","Watch the supermoon rise at 5:21 p.m."], zh:["美洲塔","下午5:21看超级月亮升起"] },
     { t:"stay", n:3, ll:[29.4230,-98.4770], en:["Holiday Inn Express Rivercenter Area","Nights 3–4; free parking, ~15 min walk to the River Walk"], zh:["Holiday Inn Express Rivercenter Area","第3–4晚；免费停车，走路约15分钟到河滨步道"] } ] },
-  { id:"d4", d:24, w:4, cat:"dv", en:"Burnt Bean Co. · missions · Christmas Eve", zh:"Burnt Bean Co. · 传教站 · 平安夜", stops:[
-    { t:"sight", ll:[29.5690,-97.9651], en:["Burnt Bean Co., Seguin","No. 1 barbecue in Texas; line up by 9:30 for 11 a.m."], zh:["塞金Burnt Bean Co.","德州第一烧烤；11点开门，9:30前排队"] },
+  { id:"d4", d:13, w:3, cat:"dv", en:"Seguin cattle auction · the missions", zh:"塞金牲畜拍卖 · 传教站", stops:[
+    { t:"sight", ll:[29.5520,-97.9330], en:["Seguin Cattle Co.","Wednesday sale day; call ahead for the start time"], zh:["Seguin Cattle Co.","周三拍卖日；提前打电话问几点开始"] },
     { t:"sight", ll:[29.3617,-98.4797], en:["Mission San José","San Antonio Missions, UNESCO World Heritage; NPS stamp"], zh:["圣何塞传教站","圣安东尼奥传教站，世界遗产；国家公园印章"] },
-    { t:"sight", ll:[29.4260,-98.4861], en:["The Alamo","Check Christmas Eve hours"], zh:["阿拉莫","确认平安夜开放时间"] },
-    { t:"sight", ll:[29.4220,-98.4890], en:["River Walk","Christmas lights and river barges"], zh:["河滨步道","圣诞灯光和游船"] } ] },
-  { id:"d5", d:25, w:5, cat:"zion", en:"San Antonio → Austin", zh:"圣安东尼奥 → 奥斯汀", stops:[
-    { t:"sight", ll:[29.4246,-98.4945], en:["San Fernando Cathedral","The oldest cathedral in Texas"], zh:["圣费尔南多大教堂","德州最老的天主教堂"] },
-    { t:"stay", n:5, ll:[30.2580,-97.7365], en:["Holiday Inn Austin Town Lake","Nights 5–6; free garage parking, on Lady Bird Lake"], zh:["Holiday Inn Austin Town Lake","第5–6晚；免费车库停车，在伯德夫人湖畔"] } ] },
-  { id:"d6", d:26, w:6, cat:"zion", en:"Austin", zh:"奥斯汀", stops:[
-    { t:"cap", ll:[30.2747,-97.7404], en:["Texas State Capitol","Free guided tours from 9:30 a.m."], zh:["德克萨斯州议会大厦","免费导览上午9:30起"] },
-    { t:"sight", ll:[30.2010,-97.7847], en:["LeRoy and Lewis Barbecue","No. 2 in Texas; Michelin-starred (lunch)"], zh:["LeRoy and Lewis Barbecue","德州第二；米其林一星（午饭）"] },
+    { t:"sight", ll:[29.4260,-98.4861], en:["The Alamo","Then the River Walk in the evening"], zh:["阿拉莫","晚上逛河滨步道"] } ] },
+  { id:"d5", d:14, w:4, cat:"zion", en:"Burnt Bean Co. → Austin", zh:"Burnt Bean Co. → 奥斯汀", stops:[
+    { t:"sight", ll:[29.5690,-97.9651], en:["Burnt Bean Co., Seguin","No. 1 barbecue in Texas; line up by 9:30 for 11 a.m."], zh:["塞金Burnt Bean Co.","德州第一烧烤；11点开门，9:30前排队"] },
     { t:"sight", ll:[30.2640,-97.7713], en:["Barton Springs Pool","Spring-fed, about 68 °F all year"], zh:["巴顿泉泳池","泉水常年约20°C"] },
-    { t:"sight", ll:[30.2490,-97.7495], en:["South Congress","Shops, the Capitol view, the Continental Club at night"], zh:["South Congress","逛街、看议会大厦街景，晚上Continental Club"] } ] },
-  { id:"d7", d:27, w:0, cat:"mead", en:"Austin → West → Fort Worth", zh:"奥斯汀 → 韦斯特 → 沃斯堡", stops:[
+    { t:"sight", ll:[30.2490,-97.7495], en:["South Congress","Shops, the Capitol view, the Continental Club at night"], zh:["South Congress","逛街、看议会大厦街景，晚上Continental Club"] },
+    { t:"stay", n:5, ll:[30.2580,-97.7365], en:["Holiday Inn Austin Town Lake","Night 5; free garage parking, on Lady Bird Lake"], zh:["Holiday Inn Austin Town Lake","第5晚；免费车库停车，在伯德夫人湖畔"] } ] },
+  { id:"d6", d:15, w:5, cat:"mead", en:"Austin → West → Fort Worth", zh:"奥斯汀 → 韦斯特 → 沃斯堡", stops:[
+    { t:"cap", ll:[30.2747,-97.7404], en:["Texas State Capitol","Free guided tours, 9:30 a.m."], zh:["德克萨斯州议会大厦","免费导览，上午9:30"] },
+    { t:"sight", ll:[30.2010,-97.7847], en:["LeRoy and Lewis Barbecue","No. 2 in Texas; Michelin-starred (lunch)"], zh:["LeRoy and Lewis Barbecue","德州第二；米其林一星（午饭）"] },
     { t:"sight", ll:[31.8027,-97.0920], en:["Czech Stop, West","Kolaches on I-35"], zh:["韦斯特Czech Stop","I-35边上的kolache"] },
-    { t:"sight", ll:[32.7887,-97.3486], en:["Cowtown Coliseum","Stockyards Championship Rodeo, 1:30 p.m."], zh:["Cowtown Coliseum","Stockyards Championship Rodeo，下午1:30"] },
     { t:"sight", ll:[32.7895,-97.3475], en:["Cattlemen’s Steak House","Steak dinner, since 1947"], zh:["Cattlemen’s Steak House","牛排晚饭，1947年开业"] },
-    { t:"sight", ll:[32.7915,-97.3509], en:["Billy Bob’s Texas","The “world’s largest honky-tonk”"], zh:["Billy Bob’s Texas","“世界最大的乡村酒吧”"] },
-    { t:"stay", n:7, ll:[32.7585,-97.3270], en:["avid hotel Fort Worth Downtown","Night 7; free parking, ~10 min drive to the Stockyards"], zh:["avid hotel Fort Worth Downtown","第7晚；免费停车，开车约10分钟到牲畜交易区"] } ] },
-  { id:"d8", d:28, w:1, cat:"mead", en:"Fort Worth → Dallas → DFW Airport", zh:"沃斯堡 → 达拉斯 → 达拉斯沃斯堡机场", stops:[
-    { t:"sight", ll:[32.7788,-96.8085], en:["Dealey Plaza","JFK Memorial and the grassy knoll (outdoors)"], zh:["迪利广场","肯尼迪纪念碑和草丘（户外）"] },
-    { t:"sight", ll:[32.7766,-96.8000], en:["Pioneer Plaza","Bronze longhorn cattle drive"], zh:["先锋广场","铜铸长角牛群"] },
-    { t:"air", ll:[32.8998,-97.0403], en:["DFW Airport","Car back by 1:30 p.m.; flights at 3:31 (New York) and 4:38 p.m. (Madison)"], zh:["达拉斯沃斯堡机场","下午1:30前还车；航班3:31（纽约）和4:38（麦迪逊）"] } ] },
+    { t:"sight", ll:[32.7887,-97.3486], en:["Cowtown Coliseum","Stockyards Championship Rodeo, 7:30 p.m."], zh:["Cowtown Coliseum","Stockyards Championship Rodeo，晚上7:30"] },
+    { t:"sight", ll:[32.7915,-97.3509], en:["Billy Bob’s Texas","Live bull riding Friday and Saturday nights"], zh:["Billy Bob’s Texas","周五周六晚上现场骑公牛"] },
+    { t:"stay", n:6, ll:[32.8686,-97.3197], en:["Sleep Inn & Suites Fossil Creek","Nights 6–7; free parking, ~15–20 min to the Stockyards"], zh:["Sleep Inn & Suites Fossil Creek","第6–7晚；免费停车，离牲畜交易区约15–20分钟"] } ] },
+  { id:"d7", d:16, w:6, cat:"mead", en:"Fort Worth Stock Show", zh:"沃斯堡牲畜展", stops:[
+    { t:"sight", ll:[32.7555,-97.3308], en:["All-Western Parade","Downtown Fort Worth, 11 a.m."], zh:["全西部游行","沃斯堡市中心，上午11点"] },
+    { t:"sight", ll:[32.7440,-97.3680], en:["Stock Show grounds & Dickies Arena","Will Rogers Memorial Center: livestock barns, cattle shows, pro rodeo"], zh:["牲畜展场和Dickies Arena","Will Rogers纪念中心：牲畜棚、牛展评比、职业牛仔竞技"] } ] },
+  { id:"d8", d:17, w:0, cat:"mead", en:"Fort Worth → Dallas → DFW Airport", zh:"沃斯堡 → 达拉斯 → 达拉斯沃斯堡机场", stops:[
+    { t:"sight", ll:[32.7788,-96.8085], en:["Sixth Floor Museum","The JFK assassination; opens 10 a.m."], zh:["第六层博物馆","肯尼迪遇刺；上午10点开门"] },
+    { t:"air", ll:[32.8998,-97.0403], en:["DFW Airport","New York flies 11:40 a.m.; car back around noon; Madison flies 1:32 p.m."], zh:["达拉斯沃斯堡机场","纽约上午11:40起飞；中午左右还车；麦迪逊下午1:32起飞"] } ] },
 ];
 
 const UI = {
   en: {
     docTitle: "Texas Trip Map",
-    eyebrow: "Dec 21 – 28, 2026 · Houston to Fort Worth and Dallas",
+    eyebrow: "Jan 10 – 17, 2027 · Houston to Fort Worth and Dallas",
     h1: "Route map <span>’26</span>",
     lede: "The whole drive on one map: overnight stops are numbered by night, the Texas Capitol is starred, and each day’s route is drawn in that city’s colour. Tap a pin for details.",
     facts: (mi, hr) => [[mi.toLocaleString("en-US"), "miles"], [hr, "hours driving"], ["7", "nights"], ["4", "cities"]],
@@ -121,14 +122,14 @@ const UI = {
     mapnote: "Driving route from OpenStreetMap data (OSRM), simplified. Times are without traffic or stops.",
     legsTitle: "Day by day",
     dow: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
-    dayLabel: (d, w) => `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][w]} Dec ${d}`,
+    dayLabel: (d, w) => `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][w]} Jan ${d}`,
     legInfo: (mi, h, m) => mi ? `about ${mi} mi · ${h ? h + " hr " : ""}${m} min driving` : "no driving",
     noMap: "The map couldn’t load (it needs an internet connection). The day-by-day list below still works.",
-    footer: "Map © OpenStreetMap contributors. Route by OSRM, retrieved Dec 4, 2026. Pin locations are approximate.",
+    footer: "Map © OpenStreetMap contributors. Route by OSRM, retrieved Dec 11, 2026. Pin locations are approximate.",
   },
   zh: {
     docTitle: "德州旅行地图",
-    eyebrow: "2026年12月21–28日 · 休斯顿到沃斯堡和达拉斯",
+    eyebrow: "2027年1月10–17日 · 休斯顿到沃斯堡和达拉斯",
     h1: "路线地图 <span>’26</span>",
     lede: "一张地图看完整段自驾：过夜的酒店按第几晚编号，德州议会大厦用星号标出，每天的路线用当天城市的颜色画出。点一下标记看详情。",
     facts: (mi, hr) => [[mi.toLocaleString("en-US"), "英里"], [hr, "小时车程"], ["7", "晚"], ["4", "座城市"]],
@@ -136,10 +137,10 @@ const UI = {
     mapnote: "驾车路线基于OpenStreetMap数据（OSRM），已简化。时间不含堵车和停留。",
     legsTitle: "每日路线",
     dow: ["周日","周一","周二","周三","周四","周五","周六"],
-    dayLabel: (d, w) => `12月${d}日 ${["周日","周一","周二","周三","周四","周五","周六"][w]}`,
+    dayLabel: (d, w) => `1月${d}日 ${["周日","周一","周二","周三","周四","周五","周六"][w]}`,
     legInfo: (mi, h, m) => mi ? `约${mi}英里 · 开车${h ? h + "小时" : ""}${m}分钟` : "不开车",
     noMap: "地图无法加载（需要联网）。下面的每日路线照常可用。",
-    footer: "地图 © OpenStreetMap贡献者。路线来自OSRM，2026年12月4日获取。标记位置为大致位置。",
+    footer: "地图 © OpenStreetMap贡献者。路线来自OSRM，2026年12月11日获取。标记位置为大致位置。",
   },
 };
 
@@ -198,7 +199,7 @@ function render(t, lang) {
   // facts from the route data when available
   let meters = 0, secs = 0;
   if (ROUTE) Object.values(ROUTE.days).forEach(d => { meters += d.meters; secs += d.seconds; });
-  const mi = ROUTE ? Math.round(meters / 1609.34 / 10) * 10 : 760, hr = ROUTE ? Math.round(secs / 3600) : 16;
+  const mi = ROUTE ? Math.round(meters / 1609.34 / 10) * 10 : 840, hr = ROUTE ? Math.round(secs / 3600) : 18;
   document.getElementById("facts").innerHTML = t.facts(mi, hr).map(([n, l]) => `<span><b>${esc(n)}</b>${esc(l)}</span>`).join("");
   document.getElementById("mkey").innerHTML =
     `<span><span class="pin" style="--c:${css("--c-dv")}">1</span>${esc(t.mkey.stay)}</span>` +
@@ -227,7 +228,7 @@ let ready = false;
 const site = Site.init(UI, (t, lang) => { if (!ready) return; render(t, lang); });
 const t0 = { ...UI[Site.lang] };
 initMap(t0);
-fetch("route.json?v=4").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ROUTE = j; ready = true; site.rerender(); });
+fetch("route.json?v=jan27").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ROUTE = j; ready = true; site.rerender(); });
 </script>
 </body>
 </html>
